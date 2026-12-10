@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030b1a">
+  <title>Smart Glove | Gesture to Speech Communication</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="hero-header">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 88 112" fill="none">
+          <path d="M21 53V18c0-7 5-12 11-12s11 5 11 12v29-35c0-7 5-12 11-12s11 5 11 12v37-27c0-7 5-12 11-12s11 5 11 12v41-19c0-7 5-12 11-12s11 5 11 12v32c0 22-15 37-37 37H44c-15 0-25-7-33-20L2 80c-4-7-2-15 5-19 6-3 12-1 16 5l7 11" transform="translate(1 1) scale(.78 .91)" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M42 82v18m0-12-9 8m9-8 9 8M42 100v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="42" cy="78" r="4" fill="#071a36" stroke="currentColor" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Smart Glove</h1>
+        <p>Gesture to Speech Communication</p>
+      </div>
+    </div>
+    <div class="mode-badge">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24m0-24 6 6m-6-6-6 6M16 16H8a4 4 0 1 0 0 8h3m5-8h8a4 4 0 1 1 0 8h-3"/></svg>
+      <span><strong>USB Mode (Wired)</strong><small>ESP32-S2 / Arduino (Serial)</small></span>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="left-column">
+      <article class="panel connection-panel">
+        <div class="panel-title">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m20 4 8 8-5 5-8-8 5-5ZM12 12 4 20a5 5 0 0 0 7 7l8-8M17 7l-4 4m8 8 4 4"/></svg>
+          <h2>Serial Connection</h2>
+        </div>
+        <label class="field-label" for="portSelect">COM Port</label>
+        <div class="port-select-wrap">
+          <select id="portSelect" aria-label="USB serial port">
+            <option value="">Choose COM port on connect</option>
+          </select>
+          <span class="select-chevron">⌄</span>
+        </div>
+        <button class="connect-button" id="connectBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 4 11l4 4M4 11h11a5 5 0 0 1 5 5v1M16 17l4 3-4 3"/></svg>
+          <span>Connect USB</span>
+        </button>
+        <button class="disconnect-button hidden" id="disconnectBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 4 11l4 4M4 11h11a5 5 0 0 1 5 5v1M16 17l4 3-4 3"/></svg>
+          <span>Disconnect</span>
+        </button>
+        <div class="connection-status">
+          <span class="status-dot" id="connectionDot"></span>
+          <strong id="connectionState">Disconnected</strong>
+          <span class="status-separator">•</span>
+          <span id="connectionDetail">Waiting for USB device</span>
+        </div>
+        <p class="connection-hint" id="connectionHint">Close Arduino IDE Serial Monitor before connecting. Select your ESP32-S2 in the browser's USB picker.</p>
+      </article>
+
+      <article class="panel reading-panel">
+        <div class="panel-title reading-title">
+          <span class="wave-icon" aria-hidden="true"><svg viewBox="0 0 40 32"><path d="M2 17h6l4-11 7 22 6-16 4 10 4-5h5"/></svg></span>
+          <h2>Live Sensor Reading</h2>
+        </div>
+        <div class="reading-number" id="readingValue">----</div>
+        <div class="reading-subtitle">ADC Value (0 – 4095)</div>
+        <div class="reading-bottom">
+          <span class="reading-live-dot" id="readingLiveDot"></span>
+          <span id="readingCaption">Connect USB to receive readings</span>
+        </div>
+        <div class="reading-meter"><span id="meterFill"></span></div>
+      </article>
+    </section>
+
+    <section class="right-column">
+      <article class="panel message-panel">
+        <div class="panel-title message-title">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H15l-8 4v-4a4 4 0 0 1-5-4V10a4 4 0 0 1 4-4Z"/><circle cx="11" cy="16" r="1.4" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none"/><circle cx="21" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>
+          <h2>Recognized Message</h2>
+        </div>
+        <div class="message-display" id="messageDisplay">
+          <div class="gesture-illustration" id="gestureIllustration" aria-hidden="true">
+            <svg viewBox="0 0 100 100" class="hand-icon"><path d="M28 48V26c0-5 4-9 9-9s9 4 9 9v20-28c0-5 4-9 9-9s9 4 9 9v29-22c0-5 4-9 9-9s9 4 9 9v27-15c0-5 4-9 9-9s9 4 9 9v22c0 19-13 32-32 32H49c-13 0-21-6-28-17L12 65c-3-5-1-11 4-14s10-1 13 4l6 8"/></svg>
+          </div>
+          <div class="message-divider"></div>
+          <div class="message-copy">
+            <div class="gesture-label" id="gestureLabel">WAITING FOR INPUT</div>
+            <div class="message-text" id="messageText">Waiting for gesture...</div>
+            <div class="message-description" id="messageDescription">Connect the glove to recognise a message.</div>
+          </div>
+          <button class="speaker-icon-button" id="speakerIconButton" type="button" aria-label="Speak message" disabled>
+            <svg viewBox="0 0 48 48"><path d="M7 19h9l12-10v30L16 29H7zM35 17c4 4 4 10 0 14M39 10c8 8 8 20 0 28"/></svg>
+          </button>
+        </div>
+        <div class="message-actions">
+          <button class="speak-again-button" id="speakBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></svg>
+            <span>Speak Again</span>
+          </button>
+          <button class="copy-button" id="copyBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h1"/></svg>
+            <span>Copy Text</span>
+          </button>
+        </div>
+        <div class="message-status" id="messageStatus">Automatic voice output is enabled for each newly recognised gesture.</div>
+      </article>
+
+      <div class="lower-grid">
+        <article class="panel chart-panel">
+          <div class="chart-heading">
+            <div class="chart-title-wrap">
+              <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m3 21 7-8 5 4 10-12M19 5h6v6"/></svg>
+              <h2>Sensor Reading (Live)</h2>
+            </div>
+            <span class="sample-count" id="sampleCount">0 samples</span>
+          </div>
+          <div class="chart-area">
+            <div class="y-axis"><span>1400</span><span>1200</span><span>1000</span><span>800</span><span>600</span><span>400</span><span>200</span><span>0</span></div>
+            <svg class="live-chart" viewBox="0 0 720 190" preserveAspectRatio="none" role="img" aria-label="Live flex sensor reading graph">
+              <defs>
+                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b94cff" stop-opacity=".35"/><stop offset="1" stop-color="#6f45ff" stop-opacity=".02"/></linearGradient>
+                <linearGradient id="chartStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fdcff"/><stop offset=".55" stop-color="#a84bff"/><stop offset="1" stop-color="#d04cff"/></linearGradient>
+              </defs>
+              <g class="chart-grid-lines">
+                <path d="M0 5H720 M0 30H720 M0 55H720 M0 80H720 M0 105H720 M0 130H720 M0 155H720 M0 180H720"/>
+                <path d="M90 0V180 M180 0V180 M270 0V180 M360 0V180 M450 0V180 M540 0V180 M630 0V180" class="vertical-grid"/>
+              </g>
+              <path id="chartArea" class="chart-area-fill" d=""/>
+              <path id="chartLine" class="chart-line" d=""/>
+            </svg>
+          </div>
+          <div class="chart-x-label">Time (s)</div>
+          <div class="chart-footer"><span><i class="legend-dot"></i> Sensor value</span><span id="chartState">Waiting for live data</span></div>
+        </article>
+
+        <article class="panel detection-panel">
+          <div class="detection-heading">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="8"/><circle cx="14" cy="14" r="3"/><path d="M14 1v5m0 16v5M1 14h5m16 0h5"/></svg>
+            <h2>Detection Info</h2>
+          </div>
+          <div class="range-card straight-range">
+            <span class="range-indicator"></span><strong>Straight Range</strong><span class="range-values">300 – 550</span>
+          </div>
+          <div class="range-card bent-range">
+            <span class="range-indicator"></span><strong>Bent Range</strong><span class="range-values">1050 – 1400</span>
+          </div>
+          <div class="gap-note"><span class="gap-symbol">!</span><span>551–1049 is the safety gap. Readings in this range do not change the recognised gesture.</span></div>
+          <div class="mapping-note" id="mappingNote">Initial mapping: higher reading = bent.</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer"><span>SMART GLOVE · INITIAL PROTOTYPE</span><span>1 FLEX SENSOR <i>•</i> 2 MESSAGES <i>•</i> WIRED USB</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="scripts/app.js"></script>
+</body>
+</html>
